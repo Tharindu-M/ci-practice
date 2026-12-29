@@ -15,7 +15,7 @@ jobs:
       - name: Step 2 - Simulate a check
         run: |
           echo "Simulated test failure!"
-          exit 1
+          exit 0
 
       - name: Step 3 - Finish
         run: 'echo "Step 3: Finishing up..."'
