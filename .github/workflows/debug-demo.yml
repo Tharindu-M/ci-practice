@@ -16,5 +16,5 @@ jobs:
         run: |
           echo "Checkout complete."
           echo "Reading the file..."
-          cat missing-file.txt
+          cat README.md
           echo "This line should never print"
