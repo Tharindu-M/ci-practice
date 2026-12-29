@@ -1,0 +1,24 @@
+name: Artifact Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate report and fail
+        run: |
+          mkdir -p reports
+          echo "Test failed: expected 5 but got 4" > reports/test-report.txt
+          exit 1
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practice-report
+          path: reports/
+          retention-days: 5
