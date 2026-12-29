@@ -1,0 +1,20 @@
+name: Debug Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Read a file
+        run: |
+          echo "Checkout complete."
+          echo "Reading the file..."
+          cat missing-file.txt
+          echo "This line should never print"
